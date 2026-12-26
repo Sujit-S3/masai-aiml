@@ -38,9 +38,13 @@ cd masai-aiml/zepto-data-ai-platform
 
 # I recommend using a virtual environment to avoid dependency conflicts:
 python -m venv .venv
-source .venv/Scripts/activate   # (For Windows)
-# If you are on Linux/Mac, use: source .venv/bin/activate
+source .venv/bin/activate      # Linux/macOS
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows Command Prompt: .venv\Scripts\activate.bat
+# Windows Git Bash: source .venv/Scripts/activate
 
 # Install all the packages I used for this project:
 python -m pip install -r requirements.txt
 ```
+
+The wrapper pins a verified commit of the capstone repository. After cloning, run `git submodule update --init --recursive` from the wrapper root if the project directory is empty. This preserves a reproducible checkout; it does not automatically follow upstream changes.
