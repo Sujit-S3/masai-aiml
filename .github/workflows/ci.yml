@@ -1,0 +1,31 @@
+name: Verify pinned capstone
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  submodule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact pin and upstream main reachability
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=zepto-data-ai-platform
+          pin="$(git ls-tree HEAD -- "$dir" | awk '$1 == "160000" && $2 == "commit" {print $3}')"
+          test -n "$pin"
+          test "$(git -C "$dir" rev-parse HEAD)" = "$pin"
+          git -C "$dir" fetch --no-tags origin main
+          git -C "$dir" merge-base --is-ancestor "$pin" FETCH_HEAD
+          test -f "$dir/README.md"
+          test -f "$dir/requirements.txt"
+          test -d "$dir/data_pipeline"
+          test -d "$dir/analytics"
+          test -d "$dir/support_assistant"
