@@ -1,27 +1,30 @@
 # MASAI AI/ML — Capstone Projects
 
-This repository contains my capstone project work, which I completed as part of the **Certificate Program in Artificial Intelligence and Machine Learning** at MASAI. I put a lot of effort into ensuring this project not only meets the requirements but also showcases my ability to build end-to-end data and AI solutions from scratch.
+This repository contains my capstone project work for the **Certificate Program in Artificial Intelligence and Machine Learning (Telugu)** — Vishlesan I-Hub, IIT Patna, delivered with Masai. I completed all evaluation components; the certificate is awaited. The project showcases my ability to build end-to-end data and AI solutions from scratch.
 
 ## Projects
 
-### [zepto-data-ai-platform](./zepto-data-ai-platform)
+### [zepto-data-ai-platform](https://github.com/Sujit-S3/zepto-data-ai-platform)
 
 I decided to build a full-stack AI/ML platform centered around a Zepto-themed use case. I broke the project down into three connected modules, which allowed me to demonstrate my skills across the entire ML lifecycle:
 
-| Module | Description | Marks |
-|--------|-------------|-------|
-| **data_pipeline** | For this module, I wrote a web scraper using `requests` and `BeautifulSoup`. I focused heavily on data cleaning and normalization before storing the data in a SQLite database. Finally, I crafted several SQL queries and verified them using `pandas` to ensure data integrity. | 25 |
-| **analytics** | Here, I performed an extensive Exploratory Data Analysis (EDA) on the Titanic dataset. I trained and evaluated three classification models (Logistic Regression, Decision Tree, Random Forest). To tackle class imbalance, I implemented SMOTE. I also spent time tuning hyperparameters to squeeze out the best performance, and finished with a regression analysis. | 50 |
-| **support_assistant** | I built a RAG-based support chatbot to demonstrate my GenAI skills. I used `sentence-transformers` for creating embeddings, which I then stored in a local `ChromaDB` vector store. For the agent's logic, I designed a state machine using `LangGraph`, and I wrapped the whole thing in a `FastAPI` REST API so it could be queried externally. | 25 |
+| Module | Description |
+|--------|-------------|
+| **data_pipeline** | For this module, I wrote a web scraper using `requests` and `BeautifulSoup`. I focused heavily on data cleaning and normalization before storing the data in a SQLite database. Finally, I crafted several SQL queries and verified them using `pandas` to ensure data integrity. |
+| **analytics** | Here, I performed an extensive Exploratory Data Analysis (EDA) on the Titanic dataset. I trained and evaluated three classification models (Logistic Regression, Decision Tree, Random Forest). To tackle class imbalance, I implemented SMOTE. I also spent time tuning hyperparameters to squeeze out the best performance, and finished with a regression analysis. |
+| **support_assistant** | I built a RAG-based support chatbot to demonstrate my GenAI skills. I used `sentence-transformers` for creating embeddings, which I then stored in a local `ChromaDB` vector store. For the agent's logic, I designed a state machine using `LangGraph`, and I wrapped the whole thing in a `FastAPI` REST API so it could be queried externally. |
 
 **Technologies I Used:** Python, pandas, scikit-learn, sentence-transformers, ChromaDB, LangGraph, FastAPI, SQLite, BeautifulSoup, Jupyter.
 
-→ See my detailed [project README](./zepto-data-ai-platform/README.md) for full setup instructions and an in-depth breakdown of my design decisions.
+→ See my detailed [project README](https://github.com/Sujit-S3/zepto-data-ai-platform/blob/main/README.md) for full setup instructions and an in-depth breakdown of my design decisions.
 
 ## Structure
 
 ```
-MASAI-AIML/
+masai-aiml/
+├── .github/workflows/ci.yml  # Verifies the pinned capstone checkout
+├── .gitmodules               # Submodule source for the capstone
+├── README.md                 # This file
 └── zepto-data-ai-platform/   ← My capstone project (included as a submodule)
     ├── data_pipeline/         Module 1 — My pipeline for scraping, cleaning, and querying via SQL
     ├── analytics/             Module 2 — My notebooks for EDA, modeling, and evaluation
