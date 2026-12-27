@@ -51,3 +51,9 @@ python -m pip install -r requirements.txt
 ```
 
 The wrapper pins a verified commit of the capstone repository. After cloning, run `git submodule update --init --recursive` from the wrapper root if the project directory is empty. This preserves a reproducible checkout; it does not automatically follow upstream changes.
+
+## Verified walkthrough
+
+A fresh recursive clone was checked against the exact Git submodule pin and upstream reachability. This is a coursework wrapper, not a separate deployed application. The linked capstone contains the executable pipeline, analytics and assistant modules.
+
+![Actual recursive-clone submodule verification output](docs/media/submodule-verification.jpg)
