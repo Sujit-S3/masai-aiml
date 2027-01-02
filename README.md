@@ -23,8 +23,10 @@ I decided to build a full-stack AI/ML platform centered around a Zepto-themed us
 ```
 masai-aiml/
 ├── .github/workflows/ci.yml  # Verifies the pinned capstone checkout
+├── .gitignore
 ├── .gitmodules               # Submodule source for the capstone
 ├── README.md                 # This file
+├── docs/media/               # Walkthrough screenshot
 └── zepto-data-ai-platform/   ← My capstone project (included as a submodule)
     ├── data_pipeline/         Module 1 — My pipeline for scraping, cleaning, and querying via SQL
     ├── analytics/             Module 2 — My notebooks for EDA, modeling, and evaluation
